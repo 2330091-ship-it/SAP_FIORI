@@ -1,0 +1,83 @@
+{
+  "_version": "1.58.0",
+  "sap.app": {
+    "id": "antiGravity",
+    "type": "application",
+    "title": "Anti-Gravity Simulation & Control Dashboard",
+    "description": "Experimental anti-gravity physics simulation built on SAP Fiori 3",
+    "applicationVersion": { "version": "1.0.0" }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "antiGravity.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.layout": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "antiGravity.i18n.i18n" }
+      },
+      "sim": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "data": {
+            "mass": 70,
+            "gravity": 9.81,
+            "gravityLabel": "Earth",
+            "liftForce": 700,
+            "objectType": "human",
+            "objectEmoji": "👨‍🚀",
+            "objectDescription": "Standard EVA-suited astronaut. Reference mass ~75kg with suit.",
+            "netForce": 0,
+            "acceleration": 0,
+            "energyToLevitate": 0,
+            "weightForce": 686.7,
+            "currentState": "Idle",
+            "stateColor": "None",
+            "height": 0,
+            "simTime": 0,
+            "isRunning": false,
+            "theme": "dark",
+            "energyPct": 50
+          }
+        }
+      },
+      "history": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": { "data": { "runs": [] } }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "antiGravity.view",
+        "controlId": "navContainer",
+        "controlAggregation": "pages",
+        "bypassed": { "target": "dashboard" }
+      },
+      "routes": [
+        { "pattern": "", "name": "dashboard", "target": "dashboard" },
+        { "pattern": "history", "name": "history", "target": "history" }
+      ],
+      "targets": {
+        "dashboard": { "viewName": "Dashboard", "viewLevel": 1 },
+        "history": { "viewName": "History", "viewLevel": 2 }
+      }
+    }
+  }
+}
